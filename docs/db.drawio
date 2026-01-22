@@ -1,0 +1,144 @@
+<mxfile host="app.diagrams.net" modified="2025-01-01T00:00:00.000Z" agent="Codex" version="20.8.3" type="device">
+  <diagram id="DbDiagram" name="DB">
+    <mxGraphModel dx="1450" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="users" value="users&#xa;- id (PK)&#xa;- tg_user_id (UK)&#xa;- role&#xa;- username, first_name, last_name&#xa;- is_active&#xa;- created_at, updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="260" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="teacher_profiles" value="teacher_profiles&#xa;- id (PK)&#xa;- user_id (FK, UK)&#xa;- display_name, bio&#xa;- education, timezone&#xa;- completed_orders_count&#xa;- rating_average&#xa;- is_active&#xa;- created_at, updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="300" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell id="student_profiles" value="student_profiles&#xa;- id (PK)&#xa;- user_id (FK, UK)&#xa;- parent_user_id (FK)&#xa;- grade&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="280" width="300" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="subjects" value="subjects&#xa;- id (PK)&#xa;- code (UK)&#xa;- title&#xa;- is_active&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="700" y="40" width="240" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service_types" value="service_types&#xa;- id (PK)&#xa;- code (UK)&#xa;- title&#xa;- duration_minutes&#xa;- kind&#xa;- is_active&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="700" y="210" width="240" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="teacher_services" value="teacher_services&#xa;- id (PK)&#xa;- teacher_id (FK)&#xa;- subject_id (FK)&#xa;- service_type_id (FK)&#xa;- price_amount, currency&#xa;- is_active&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="980" y="40" width="280" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="availability_slots" value="availability_slots&#xa;- id (PK)&#xa;- teacher_id (FK)&#xa;- start_at, end_at&#xa;- status&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="980" y="250" width="260" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bookings" value="bookings&#xa;- id (PK)&#xa;- student_id (FK)&#xa;- teacher_id (FK)&#xa;- availability_slot_id (FK)&#xa;- teacher_service_id (FK)&#xa;- subject_id (FK)&#xa;- service_type_id (FK)&#xa;- start_at, end_at&#xa;- duration_minutes&#xa;- price_amount, currency&#xa;- status&#xa;- created_at, updated_at, cancelled_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="300" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="order_requests" value="order_requests&#xa;- id (PK)&#xa;- student_id (FK)&#xa;- teacher_id (FK)&#xa;- teacher_service_id (FK)&#xa;- subject_id (FK)&#xa;- service_type_id (FK)&#xa;- price_amount, currency&#xa;- comment&#xa;- status&#xa;- created_at, updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="580" width="300" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="payments" value="payments&#xa;- id (PK)&#xa;- booking_id (FK, UK)&#xa;- provider, provider_payment_id&#xa;- amount, currency&#xa;- status&#xa;- created_at, updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="360" y="480" width="280" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="chat_sessions" value="chat_sessions&#xa;- id (PK)&#xa;- booking_id (FK, UK)&#xa;- status&#xa;- opened_at, closed_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="680" y="480" width="240" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="reviews" value="reviews&#xa;- id (PK)&#xa;- booking_id (FK, UK)&#xa;- teacher_id (FK)&#xa;- student_id (FK)&#xa;- rating&#xa;- comment&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="960" y="470" width="240" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legal_documents" value="legal_documents&#xa;- id (PK)&#xa;- doc_type&#xa;- version&#xa;- title&#xa;- body&#xa;- published_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="40" width="260" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legal_acceptances" value="legal_acceptances&#xa;- id (PK)&#xa;- user_id (FK)&#xa;- document_id (FK)&#xa;- accepted_at&#xa;- ip_address, user_agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="230" width="260" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="teacher_restrictions" value="teacher_restrictions&#xa;- id (PK)&#xa;- teacher_id (FK)&#xa;- reason&#xa;- note&#xa;- start_at, end_at&#xa;- created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="400" width="260" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- Relations -->
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;strokeColor=#6c8ebf;" edge="1" parent="1" source="users" target="teacher_profiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=0;strokeColor=#6c8ebf;" edge="1" parent="1" source="users" target="student_profiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=0;strokeColor=#6c8ebf;" edge="1" parent="1" source="users" target="legal_acceptances">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="teacher_profiles" target="availability_slots">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="teacher_profiles" target="teacher_services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="teacher_profiles" target="bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="teacher_profiles" target="teacher_restrictions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="student_profiles" target="bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="student_profiles" target="reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9a" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="student_profiles" target="order_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6a" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;" edge="1" parent="1" source="teacher_profiles" target="order_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15a" style="endArrow=block;html=1;rounded=0;strokeColor=#d79b00;" edge="1" parent="1" source="teacher_services" target="order_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11a" style="endArrow=block;html=1;rounded=0;strokeColor=#d6b656;" edge="1" parent="1" source="subjects" target="order_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13a" style="endArrow=block;html=1;rounded=0;strokeColor=#d6b656;" edge="1" parent="1" source="service_types" target="order_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="endArrow=block;html=1;rounded=0;strokeColor=#d6b656;" edge="1" parent="1" source="subjects" target="teacher_services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="endArrow=block;html=1;rounded=0;strokeColor=#d6b656;" edge="1" parent="1" source="subjects" target="bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="endArrow=block;html=1;rounded=0;strokeColor=#d6b656;" edge="1" parent="1" source="service_types" target="teacher_services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="endArrow=block;html=1;rounded=0;strokeColor=#d6b656;" edge="1" parent="1" source="service_types" target="bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;" edge="1" parent="1" source="availability_slots" target="bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;" edge="1" parent="1" source="teacher_services" target="bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;" edge="1" parent="1" source="bookings" target="payments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;" edge="1" parent="1" source="bookings" target="chat_sessions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;" edge="1" parent="1" source="bookings" target="reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" style="endArrow=block;html=1;rounded=0;strokeColor=#6c8ebf;" edge="1" parent="1" source="legal_documents" target="legal_acceptances">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

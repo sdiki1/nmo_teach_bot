@@ -19,3 +19,4 @@ class StudentProfile(Base):
     user = relationship("User", back_populates="student_profile", foreign_keys=[user_id])
     parent_user = relationship("User", foreign_keys=[parent_user_id])
     bookings = relationship("Booking", back_populates="student")
+    order_requests = relationship("OrderRequest", back_populates="student")

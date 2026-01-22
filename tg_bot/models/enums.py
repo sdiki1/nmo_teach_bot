@@ -49,3 +49,11 @@ class RestrictionReason(str, Enum):
     WEEKLY_QUOTA_MISS = "weekly_quota_miss"
     MANUAL = "manual"
     FRAUD = "fraud"
+
+
+class RequestStatus(str, Enum):
+    NEW = "new"
+    ACCEPTED = "accepted"
+    DECLINED = "declined"
+    CANCELLED = "cancelled"
+    COMPLETED = "completed"

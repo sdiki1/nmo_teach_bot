@@ -5,7 +5,11 @@ from aiogram import Bot, Dispatcher
 from aiogram.contrib.fsm_storage.memory import MemoryStorage
 from tg_bot.config import load_config
 from tg_bot.db import create_engine, create_sessionmaker
+from tg_bot.db.base import Base
 from tg_bot.handlers import register_handlers
+from tg_bot.services.seed import ensure_seed_data
+
+import tg_bot.models  # noqa: F401
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +37,11 @@ async def main():
     sessionmaker = create_sessionmaker(engine)
     bot["db_engine"] = engine
     bot["db_sessionmaker"] = sessionmaker
+
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    async with sessionmaker() as session:
+        await ensure_seed_data(session)
 
     register_all_filters(dp)
     register_all_handlers(dp)

@@ -12,6 +12,7 @@
 - service_types (duration/kind), teacher_services (teacher + subject + service_type + price)
 - availability_slots (teacher + start/end + status)
 - bookings (student + teacher + subject + service_type + slot, price snapshot)
+- order_requests (student -> teacher + service, before booking/payment)
 - payments (1:1 with booking)
 - chat_sessions (1:1 with booking, opened on payment success)
 - reviews (1:1 with booking, student -> teacher)

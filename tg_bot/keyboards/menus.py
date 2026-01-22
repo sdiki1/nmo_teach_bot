@@ -10,6 +10,7 @@ def main_menu_kb() -> InlineKeyboardMarkup:
 
 def teacher_menu_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="Заявки", callback_data="teacher:requests")],
         [InlineKeyboardButton(text="Оферта", callback_data="teacher:offer")],
         [InlineKeyboardButton(text="Правила работы", callback_data="teacher:rules")],
         [InlineKeyboardButton(text="Профиль", callback_data="teacher:profile")],
@@ -23,7 +24,9 @@ def teacher_menu_kb() -> InlineKeyboardMarkup:
 
 def student_menu_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Подбор преподавателя", callback_data="student:browse")],
+        [InlineKeyboardButton(text="Профиль", callback_data="student:profile")],
+        [InlineKeyboardButton(text="Каталог преподавателей", callback_data="student:browse")],
+        [InlineKeyboardButton(text="Мои заявки", callback_data="student:requests")],
         [InlineKeyboardButton(text="Забронировать время", callback_data="student:booking")],
         [InlineKeyboardButton(text="Оплата", callback_data="student:payment")],
         [InlineKeyboardButton(text="Чат", callback_data="student:chat")],

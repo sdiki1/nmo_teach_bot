@@ -35,3 +35,4 @@ class TeacherProfile(Base):
     services = relationship("TeacherService", back_populates="teacher")
     bookings = relationship("Booking", back_populates="teacher")
     restrictions = relationship("TeacherRestriction", back_populates="teacher")
+    order_requests = relationship("OrderRequest", back_populates="teacher")

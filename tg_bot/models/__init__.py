@@ -8,12 +8,14 @@ from tg_bot.models.enums import (
     ChatStatus,
     LegalDocType,
     PaymentStatus,
+    RequestStatus,
     RestrictionReason,
     ServiceKind,
     UserRole,
 )
 from tg_bot.models.legal import LegalAcceptance, LegalDocument
 from tg_bot.models.payment import Payment
+from tg_bot.models.order_request import OrderRequest
 from tg_bot.models.review import Review
 from tg_bot.models.restriction import TeacherRestriction
 from tg_bot.models.service_type import ServiceType
@@ -36,6 +38,8 @@ __all__ = [
     "LegalDocument",
     "Payment",
     "PaymentStatus",
+    "OrderRequest",
+    "RequestStatus",
     "RestrictionReason",
     "Review",
     "ServiceKind",
