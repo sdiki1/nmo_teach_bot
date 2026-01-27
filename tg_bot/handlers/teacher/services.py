@@ -9,8 +9,9 @@ from tg_bot.keyboards import (
     subjects_pick_kb,
     teacher_services_manage_kb,
 )
-from tg_bot.models import ServiceType, Subject, TeacherService, UserRole
+from tg_bot.models import ServiceType, Subject, TeacherProfile, TeacherService, UserRole
 from tg_bot.services.users import ensure_teacher_profile, upsert_user
+from tg_bot.services.teacher_levels import price_cap_for_service, teacher_level_label
 from tg_bot.states.teacher_services import TeacherServiceAddStates
 
 
@@ -157,6 +158,30 @@ async def on_teacher_service_add_price(message: types.Message, state: FSMContext
     config = message.bot["config"]
     async with sessionmaker() as session:
         teacher_id = await _ensure_teacher_id(session, message.from_user, config)
+
+        service_type_result = await session.execute(
+            select(ServiceType).where(ServiceType.id == service_type_id)
+        )
+        service_type = service_type_result.scalar_one_or_none()
+        if service_type is None:
+            await message.answer("Ошибка: не найден тип услуги.")
+            return
+
+        teacher_result = await session.execute(
+            select(TeacherProfile).where(TeacherProfile.id == teacher_id)
+        )
+        teacher = teacher_result.scalar_one_or_none()
+        if teacher is None:
+            await message.answer("Ошибка: профиль преподавателя не найден.")
+            return
+
+        cap = price_cap_for_service(teacher.level, service_type)
+        if cap is not None and price > cap:
+            await message.answer(
+                f"Для уровня «{teacher_level_label(teacher.level)}» "
+                f"максимальная цена за {service_type.duration_minutes} мин — {cap} RUB."
+            )
+            return
 
         existing_result = await session.execute(
             select(TeacherService).where(

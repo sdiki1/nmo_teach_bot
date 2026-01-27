@@ -24,6 +24,7 @@ from tg_bot.models import (
     UserRole,
 )
 from tg_bot.services.users import ensure_teacher_profile, upsert_user
+from tg_bot.services.teacher_levels import price_cap_for_service, teacher_level_label
 from tg_bot.states.teacher_onboarding import TeacherOnboardingStates
 
 
@@ -310,6 +311,22 @@ async def on_onboarding_price(message: types.Message, state: FSMContext) -> None
         profile = await ensure_teacher_profile(
             session, user, subscription_default_days=config.subscription.default_days
         )
+
+        service_type_result = await session.execute(
+            select(ServiceType).where(ServiceType.id == service_type_id)
+        )
+        service_type = service_type_result.scalar_one_or_none()
+        if service_type is None:
+            await message.answer("Ошибка: не найден тип занятия.")
+            return
+
+        cap = price_cap_for_service(profile.level, service_type)
+        if cap is not None and price > cap:
+            await message.answer(
+                f"Для уровня «{teacher_level_label(profile.level)}» "
+                f"максимальная цена за {service_type.duration_minutes} мин — {cap} RUB."
+            )
+            return
 
         existing_result = await session.execute(
             select(TeacherService).where(

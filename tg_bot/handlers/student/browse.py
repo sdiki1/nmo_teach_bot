@@ -28,6 +28,7 @@ from tg_bot.models import (
 )
 from tg_bot.services.order_requests import create_order_request
 from tg_bot.services.users import ensure_student_profile, upsert_user
+from tg_bot.services.teacher_levels import teacher_level_label
 from tg_bot.states.order_request import OrderRequestStates
 from tg_bot.misc.datetime import parse_datetime, utcnow
 
@@ -286,6 +287,7 @@ async def on_catalog_teacher(callback_query: types.CallbackQuery, state: FSMCont
     teacher_name = teacher.display_name or f"Преподаватель #{teacher.id}"
     await callback_query.message.edit_text(
         f"{teacher_name}\n"
+        f"Уровень: {teacher_level_label(teacher.level)}\n"
         f"⭐ {teacher.rating_average:.1f} • выполнено: {teacher.completed_orders_count}\n\n"
         "Выберите услугу:",
         reply_markup=teacher_services_kb(services, back_callback_data=back_to_list, kind=kind),

@@ -3,6 +3,7 @@ from aiogram.dispatcher import FSMContext
 
 from tg_bot.keyboards import cancel_kb, teacher_profile_kb
 from tg_bot.models import TeacherProfile, UserRole
+from tg_bot.services.teacher_levels import next_level_requirements, teacher_level_label
 from tg_bot.services.users import ensure_teacher_profile, upsert_user
 from tg_bot.states.teacher_profile import TeacherProfileStates
 
@@ -15,10 +16,23 @@ EDITABLE_FIELDS = {
 
 
 def _render_teacher_profile(profile: TeacherProfile) -> str:
+    level_label = teacher_level_label(profile.level)
+    next_level = next_level_requirements(profile.level)
+    if next_level:
+        next_level_label, min_orders, min_rating = next_level
+        next_line = (
+            f"До уровня «{teacher_level_label(next_level_label)}»: "
+            f"рейтинг ≥ {min_rating} • заказов ≥ {min_orders}"
+        )
+    else:
+        next_line = "Максимальный уровень достигнут."
+
     return (
         "Профиль преподавателя\n\n"
+        f"Уровень: {level_label}\n"
         f"Выполнено заказов: {profile.completed_orders_count}\n"
         f"Рейтинг: {profile.rating_average:.1f}\n\n"
+        f"{next_line}\n\n"
         f"Имя: {profile.display_name or '—'}\n"
         f"Био: {profile.bio or '—'}\n"
         f"Образование: {profile.education or '—'}\n"

@@ -10,6 +10,19 @@ async def run_migrations(engine: AsyncEngine) -> None:
         await autocommit_connection.execute(
             text("ALTER TYPE booking_status ADD VALUE IF NOT EXISTS 'in_progress'")
         )
+        await autocommit_connection.execute(
+            text(
+                """
+                DO $$
+                BEGIN
+                    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'teacher_level') THEN
+                        CREATE TYPE teacher_level AS ENUM ('teacher', 'lead_teacher', 'expert_teacher');
+                    END IF;
+                END
+                $$;
+                """
+            )
+        )
 
     async with engine.begin() as connection:
         await connection.execute(
@@ -26,6 +39,11 @@ async def run_migrations(engine: AsyncEngine) -> None:
         )
         await connection.execute(
             text("ALTER TABLE teacher_profiles ADD COLUMN IF NOT EXISTS subscription_end_at TIMESTAMPTZ")
+        )
+        await connection.execute(
+            text(
+                "ALTER TABLE teacher_profiles ADD COLUMN IF NOT EXISTS level teacher_level DEFAULT 'teacher'"
+            )
         )
         await connection.execute(
             text("ALTER TABLE bookings ADD COLUMN IF NOT EXISTS order_request_id INTEGER")

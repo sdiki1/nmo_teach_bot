@@ -56,6 +56,8 @@ async def _check_teacher_access(
     session, profile: TeacherProfile, config
 ) -> str | None:
     now = utcnow()
+    if not profile.is_active:
+        return "Профиль преподавателя неактивен. Обратитесь к администратору."
     if profile.subscription_end_at and profile.subscription_end_at < now:
         until = profile.subscription_end_at.strftime("%d.%m.%Y")
         return f"Подписка истекла {until}. Обратитесь к администратору для продления."

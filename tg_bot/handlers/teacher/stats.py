@@ -7,6 +7,7 @@ from tg_bot.keyboards import teacher_back_kb
 from tg_bot.models import Booking, BookingStatus, UserRole
 from tg_bot.misc.datetime import utcnow
 from tg_bot.services.users import ensure_teacher_profile, upsert_user
+from tg_bot.services.teacher_levels import next_level_requirements, teacher_level_label
 
 
 async def on_teacher_stats(callback_query: types.CallbackQuery) -> None:
@@ -47,12 +48,23 @@ async def on_teacher_stats(callback_query: types.CallbackQuery) -> None:
         )
         active_count = int(active_result.scalar() or 0)
 
+    next_level = next_level_requirements(profile.level)
+    next_line = "Максимальный уровень достигнут."
+    if next_level:
+        next_level_label, min_orders, min_rating = next_level
+        next_line = (
+            f"До уровня «{teacher_level_label(next_level_label)}»: "
+            f"рейтинг ≥ {min_rating} • заказов ≥ {min_orders}"
+        )
+
     await callback_query.message.edit_text(
         "Статистика\n\n"
+        f"Уровень: {teacher_level_label(profile.level)}\n"
         f"Выполнено заказов: {profile.completed_orders_count}\n"
         f"Рейтинг: {profile.rating_average:.1f}\n"
         f"Активные заказы: {active_count}\n"
-        f"За последние {config.booking.weekly_quota_window_days} дней: {completed_window}",
+        f"За последние {config.booking.weekly_quota_window_days} дней: {completed_window}\n\n"
+        f"{next_line}",
         reply_markup=teacher_back_kb(),
     )
 

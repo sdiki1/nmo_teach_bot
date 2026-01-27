@@ -3,9 +3,11 @@ from tg_bot.misc.datetime import utcnow
 from typing import Optional
 
 from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from tg_bot.db.base import Base
+from tg_bot.models.enums import TeacherLevel
 
 
 class TeacherProfile(Base):
@@ -17,6 +19,10 @@ class TeacherProfile(Base):
     bio: Mapped[Optional[str]] = mapped_column(String(1024))
     education: Mapped[Optional[str]] = mapped_column(String(256))
     timezone: Mapped[Optional[str]] = mapped_column(String(64))
+    level: Mapped[TeacherLevel] = mapped_column(
+        SAEnum(TeacherLevel, name="teacher_level"),
+        default=TeacherLevel.TEACHER,
+    )
     completed_orders_count: Mapped[int] = mapped_column(Integer, default=0)
     rating_average: Mapped[float] = mapped_column(Float, default=0.0)
     subscription_start_at: Mapped[Optional[datetime]] = mapped_column(

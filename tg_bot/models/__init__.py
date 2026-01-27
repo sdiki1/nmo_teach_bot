@@ -11,6 +11,7 @@ from tg_bot.models.enums import (
     RequestStatus,
     RestrictionReason,
     ServiceKind,
+    TeacherLevel,
     UserRole,
 )
 from tg_bot.models.legal import LegalAcceptance, LegalDocument
@@ -46,6 +47,7 @@ __all__ = [
     "ServiceType",
     "StudentProfile",
     "Subject",
+    "TeacherLevel",
     "TeacherProfile",
     "TeacherRestriction",
     "TeacherService",

@@ -34,6 +34,7 @@ from tg_bot.keyboards.onboarding import (
     teacher_onboarding_service_types_kb,
 )
 from tg_bot.keyboards.admin import admin_menu_kb, admin_back_kb
+from tg_bot.keyboards.reviews import lesson_confirmation_kb, teacher_rating_kb
 
 __all__ = [
     "after_request_created_kb",
@@ -66,4 +67,6 @@ __all__ = [
     "teacher_schedule_grid_kb",
     "student_booking_grid_kb",
     "teachers_kb",
+    "lesson_confirmation_kb",
+    "teacher_rating_kb",
 ]

@@ -19,6 +19,7 @@ from tg_bot.models import (
     RequestStatus,
     TeacherProfile,
 )
+from tg_bot.services.teacher_levels import maybe_upgrade_teacher_level
 
 
 async def create_booking_and_payment(
@@ -109,6 +110,7 @@ async def mark_booking_completed(session: AsyncSession, booking: Booking, now: d
     teacher = result.scalar_one_or_none()
     if teacher is not None:
         teacher.completed_orders_count += 1
+        maybe_upgrade_teacher_level(teacher)
     if booking.chat_session:
         booking.chat_session.status = ChatStatus.CLOSED
         booking.chat_session.closed_at = now

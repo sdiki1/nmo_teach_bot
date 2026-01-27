@@ -2,7 +2,7 @@ from aiogram import Dispatcher, types
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from tg_bot.keyboards import back_kb
+from tg_bot.keyboards import back_kb, lesson_confirmation_kb
 from tg_bot.models import Booking, BookingStatus, OrderRequest, PaymentStatus, RequestStatus, StudentProfile, User, UserRole
 from tg_bot.misc.datetime import utcnow
 from tg_bot.services.bookings import cancel_booking, mark_booking_completed, mark_booking_in_progress
@@ -295,10 +295,13 @@ async def on_teacher_request_complete(callback_query: types.CallbackQuery) -> No
     await on_teacher_request_view(callback_query)
     if student_tg_id:
         try:
-            await callback_query.bot.send_message(
-                student_tg_id,
-                f"Заказ #{req.booking.id if req.booking else request_id} завершен ✅",
-            )
+            if req.booking:
+                await callback_query.bot.send_message(
+                    student_tg_id,
+                    f"Заказ #{req.booking.id} завершен ✅\n"
+                    "Подтвердите, что урок состоялся:",
+                    reply_markup=lesson_confirmation_kb(req.booking.id),
+                )
         except Exception:
             pass
 

@@ -8,6 +8,12 @@ class UserRole(str, Enum):
     ADMIN = "admin"
 
 
+class TeacherLevel(str, Enum):
+    TEACHER = "teacher"
+    LEAD = "lead_teacher"
+    EXPERT = "expert_teacher"
+
+
 class AvailabilityStatus(str, Enum):
     AVAILABLE = "available"
     RESERVED = "reserved"
