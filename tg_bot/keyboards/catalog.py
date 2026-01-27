@@ -36,6 +36,25 @@ def service_kind_kb(subject_id: int) -> InlineKeyboardMarkup:
     )
 
 
+def qualification_kb(subject_id: int, kind: str) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text="Любая квалификация", callback_data=f"catalog:qual:any:{kind}:{subject_id}"
+                )
+            ],
+            [
+                InlineKeyboardButton(
+                    text="С квалификацией",
+                    callback_data=f"catalog:qual:qualified:{kind}:{subject_id}",
+                )
+            ],
+            [InlineKeyboardButton(text="Назад", callback_data=f"catalog:subject:{subject_id}")],
+        ]
+    )
+
+
 def teachers_kb(
     teachers: Iterable[TeacherProfile],
     subject_id: int,
@@ -97,12 +116,6 @@ def request_confirm_kb(
             [
                 InlineKeyboardButton(
                     text="Создать заявку", callback_data=f"request:create:{teacher_service_id}{suffix}"
-                )
-            ],
-            [
-                InlineKeyboardButton(
-                    text="Добавить комментарий",
-                    callback_data=f"request:comment:{teacher_service_id}{suffix}",
                 )
             ],
             [InlineKeyboardButton(text="Назад", callback_data=back_callback_data)],

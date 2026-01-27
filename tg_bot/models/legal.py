@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 from typing import Optional
 
 from sqlalchemy import DateTime, ForeignKey, String, Text
@@ -17,7 +18,7 @@ class LegalDocument(Base):
     version: Mapped[str] = mapped_column(String(32))
     title: Mapped[str] = mapped_column(String(128))
     body: Mapped[str] = mapped_column(Text)
-    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     acceptances = relationship("LegalAcceptance", back_populates="document")
 
@@ -28,7 +29,7 @@ class LegalAcceptance(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     document_id: Mapped[int] = mapped_column(ForeignKey("legal_documents.id", ondelete="CASCADE"))
-    accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     ip_address: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(String(256), nullable=True)
 

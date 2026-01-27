@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 from typing import Optional
 
 from sqlalchemy import DateTime, ForeignKey
@@ -19,7 +20,7 @@ class ChatSession(Base):
         default=ChatStatus.ACTIVE,
         index=True,
     )
-    opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     closed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     booking = relationship("Booking", back_populates="chat_session")

@@ -31,7 +31,7 @@ def _render_services(services: list[TeacherService]) -> str:
     return "\n".join(lines)
 
 
-async def _ensure_teacher_id(session, tg_user: types.User) -> int:
+async def _ensure_teacher_id(session, tg_user: types.User, config) -> int:
     user = await upsert_user(
         session=session,
         tg_user_id=tg_user.id,
@@ -40,7 +40,9 @@ async def _ensure_teacher_id(session, tg_user: types.User) -> int:
         first_name=tg_user.first_name,
         last_name=tg_user.last_name,
     )
-    profile = await ensure_teacher_profile(session, user)
+    profile = await ensure_teacher_profile(
+        session, user, subscription_default_days=config.subscription.default_days
+    )
     await session.commit()
     return profile.id
 
@@ -50,8 +52,9 @@ async def on_teacher_services(callback_query: types.CallbackQuery, state: FSMCon
     await state.finish()
 
     sessionmaker = callback_query.bot["db_sessionmaker"]
+    config = callback_query.bot["config"]
     async with sessionmaker() as session:
-        teacher_id = await _ensure_teacher_id(session, callback_query.from_user)
+        teacher_id = await _ensure_teacher_id(session, callback_query.from_user, config)
         result = await session.execute(
             select(TeacherService)
             .options(selectinload(TeacherService.subject), selectinload(TeacherService.service_type))
@@ -151,8 +154,9 @@ async def on_teacher_service_add_price(message: types.Message, state: FSMContext
         return
 
     sessionmaker = message.bot["db_sessionmaker"]
+    config = message.bot["config"]
     async with sessionmaker() as session:
-        teacher_id = await _ensure_teacher_id(session, message.from_user)
+        teacher_id = await _ensure_teacher_id(session, message.from_user, config)
 
         existing_result = await session.execute(
             select(TeacherService).where(
@@ -208,8 +212,9 @@ async def on_teacher_service_delete(callback_query: types.CallbackQuery, state: 
         return
 
     sessionmaker = callback_query.bot["db_sessionmaker"]
+    config = callback_query.bot["config"]
     async with sessionmaker() as session:
-        teacher_id = await _ensure_teacher_id(session, callback_query.from_user)
+        teacher_id = await _ensure_teacher_id(session, callback_query.from_user, config)
         result = await session.execute(
             select(TeacherService).where(
                 TeacherService.id == service_id, TeacherService.teacher_id == teacher_id

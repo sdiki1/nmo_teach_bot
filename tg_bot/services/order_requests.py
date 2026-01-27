@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +11,10 @@ async def create_order_request(
     student_id: int,
     teacher_id: int,
     teacher_service: TeacherService,
+    *,
+    topic: Optional[str],
+    desired_start_at: Optional[datetime],
+    desired_end_at: Optional[datetime],
     comment: Optional[str],
 ) -> OrderRequest:
     request = OrderRequest(
@@ -20,6 +25,9 @@ async def create_order_request(
         service_type_id=teacher_service.service_type_id,
         price_amount=teacher_service.price_amount,
         currency=teacher_service.currency,
+        topic=topic,
+        desired_start_at=desired_start_at,
+        desired_end_at=desired_end_at,
         comment=comment,
         status=RequestStatus.NEW,
     )

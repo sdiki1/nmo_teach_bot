@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 from typing import Optional
 
 from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String
@@ -18,12 +19,18 @@ class TeacherProfile(Base):
     timezone: Mapped[Optional[str]] = mapped_column(String(64))
     completed_orders_count: Mapped[int] = mapped_column(Integer, default=0)
     rating_average: Mapped[float] = mapped_column(Float, default=0.0)
+    subscription_start_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    subscription_end_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
+        default=utcnow,
+        onupdate=utcnow,
     )
 
     user = relationship("User", back_populates="teacher_profile")

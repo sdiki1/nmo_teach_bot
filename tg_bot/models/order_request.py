@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 from typing import Optional
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
@@ -22,17 +23,20 @@ class OrderRequest(Base):
     service_type_id: Mapped[int] = mapped_column(ForeignKey("service_types.id", ondelete="RESTRICT"))
     price_amount: Mapped[int] = mapped_column(Integer)
     currency: Mapped[str] = mapped_column(String(3), default="RUB")
+    topic: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    desired_start_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    desired_end_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     comment: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     status: Mapped[RequestStatus] = mapped_column(
         SAEnum(RequestStatus, name="request_status"),
         default=RequestStatus.NEW,
         index=True,
     )
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
+        default=utcnow,
+        onupdate=utcnow,
     )
 
     student = relationship("StudentProfile", back_populates="order_requests")
@@ -40,3 +44,4 @@ class OrderRequest(Base):
     teacher_service = relationship("TeacherService")
     subject = relationship("Subject")
     service_type = relationship("ServiceType")
+    booking = relationship("Booking", back_populates="order_request", uselist=False)

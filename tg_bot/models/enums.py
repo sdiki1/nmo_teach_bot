@@ -17,6 +17,7 @@ class AvailabilityStatus(str, Enum):
 class BookingStatus(str, Enum):
     PENDING_PAYMENT = "pending_payment"
     PAID = "paid"
+    IN_PROGRESS = "in_progress"
     CANCELLED = "cancelled"
     COMPLETED = "completed"
     NO_SHOW = "no_show"

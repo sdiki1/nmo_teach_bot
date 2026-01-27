@@ -1,9 +1,11 @@
+from datetime import timedelta
 from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tg_bot.models import StudentProfile, TeacherProfile, User, UserRole
+from tg_bot.misc.datetime import utcnow
 
 
 async def get_user_by_tg_user_id(session: AsyncSession, tg_user_id: int) -> Optional[User]:
@@ -42,14 +44,28 @@ async def upsert_user(
     return user
 
 
-async def ensure_teacher_profile(session: AsyncSession, user: User) -> TeacherProfile:
+async def ensure_teacher_profile(
+    session: AsyncSession,
+    user: User,
+    *,
+    subscription_default_days: Optional[int] = None,
+) -> TeacherProfile:
     result = await session.execute(select(TeacherProfile).where(TeacherProfile.user_id == user.id))
     profile = result.scalar_one_or_none()
     if profile is not None:
+        if subscription_default_days is not None and profile.subscription_end_at is None:
+            now = utcnow()
+            profile.subscription_start_at = now
+            profile.subscription_end_at = now + timedelta(days=subscription_default_days)
+            await session.flush()
         return profile
 
     display_name = (user.first_name or user.username or "Преподаватель").strip()
     profile = TeacherProfile(user_id=user.id, display_name=display_name)
+    if subscription_default_days is not None:
+        now = utcnow()
+        profile.subscription_start_at = now
+        profile.subscription_end_at = now + timedelta(days=subscription_default_days)
     session.add(profile)
     await session.flush()
     return profile

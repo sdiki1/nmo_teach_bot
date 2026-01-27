@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 
 from sqlalchemy import Boolean, DateTime, Integer, String
 from sqlalchemy import Enum as SAEnum
@@ -17,6 +18,6 @@ class ServiceType(Base):
     duration_minutes: Mapped[int] = mapped_column(Integer)
     kind: Mapped[ServiceKind] = mapped_column(SAEnum(ServiceKind, name="service_kind"))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     teacher_services = relationship("TeacherService", back_populates="service_type")

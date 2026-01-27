@@ -31,6 +31,7 @@ async def on_teacher_profile(callback_query: types.CallbackQuery, state: FSMCont
     await state.finish()
 
     sessionmaker = callback_query.bot["db_sessionmaker"]
+    config = callback_query.bot["config"]
     async with sessionmaker() as session:
         user = await upsert_user(
             session=session,
@@ -40,7 +41,9 @@ async def on_teacher_profile(callback_query: types.CallbackQuery, state: FSMCont
             first_name=callback_query.from_user.first_name,
             last_name=callback_query.from_user.last_name,
         )
-        profile = await ensure_teacher_profile(session, user)
+        profile = await ensure_teacher_profile(
+            session, user, subscription_default_days=config.subscription.default_days
+        )
         await session.commit()
 
         await callback_query.message.edit_text(
@@ -83,6 +86,7 @@ async def on_teacher_profile_value(message: types.Message, state: FSMContext) ->
         value = None
 
     sessionmaker = message.bot["db_sessionmaker"]
+    config = message.bot["config"]
     async with sessionmaker() as session:
         user = await upsert_user(
             session=session,
@@ -92,7 +96,9 @@ async def on_teacher_profile_value(message: types.Message, state: FSMContext) ->
             first_name=message.from_user.first_name,
             last_name=message.from_user.last_name,
         )
-        profile = await ensure_teacher_profile(session, user)
+        profile = await ensure_teacher_profile(
+            session, user, subscription_default_days=config.subscription.default_days
+        )
         setattr(profile, field, value)
         await session.commit()
 

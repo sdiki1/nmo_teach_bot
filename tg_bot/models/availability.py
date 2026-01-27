@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 
 from sqlalchemy import DateTime, ForeignKey, UniqueConstraint
 from sqlalchemy import Enum as SAEnum
@@ -23,7 +24,7 @@ class AvailabilitySlot(Base):
         default=AvailabilityStatus.AVAILABLE,
         index=True,
     )
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     teacher = relationship("TeacherProfile", back_populates="availability_slots")
     booking = relationship("Booking", back_populates="availability_slot", uselist=False)

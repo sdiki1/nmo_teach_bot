@@ -58,6 +58,10 @@ def _render_request_details(req: OrderRequest) -> str:
     subject = req.subject.title if req.subject else f"Предмет #{req.subject_id}"
     service = req.service_type.title if req.service_type else f"Тип #{req.service_type_id}"
     status = STATUS_LABELS.get(req.status, req.status.value)
+    desired = "—"
+    if req.desired_start_at:
+        desired = req.desired_start_at.strftime("%d.%m.%Y %H:%M")
+    topic = (req.topic or "—").strip()
     comment = (req.comment or "—").strip()
     return (
         "Моя заявка\n\n"
@@ -67,6 +71,8 @@ def _render_request_details(req: OrderRequest) -> str:
         f"Формат: {service}\n"
         f"Цена: {req.price_amount} {req.currency}\n"
         f"Статус: {status}\n\n"
+        f"Тема: {topic}\n"
+        f"Желаемая дата: {desired}\n"
         f"Комментарий: {comment}"
     )
 

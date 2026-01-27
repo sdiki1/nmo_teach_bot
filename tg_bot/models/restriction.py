@@ -1,4 +1,5 @@
 from datetime import datetime
+from tg_bot.misc.datetime import utcnow
 from typing import Optional
 
 from sqlalchemy import DateTime, ForeignKey, String
@@ -20,8 +21,8 @@ class TeacherRestriction(Base):
         index=True,
     )
     note: Mapped[Optional[str]] = mapped_column(String(256))
-    start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     end_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     teacher = relationship("TeacherProfile", back_populates="restrictions")
